@@ -2,25 +2,32 @@
 
 @section('title', 'Menu | Restaurant')
 
-@section('content')
-    <h1 class="mb-4 text-center">Notre Menu</h1>
+@section('hero')
+    <section class="page-header">
+        <div class="container">
+            <h1 class="mb-2">Notre Menu</h1>
+            <p class="mb-0">Des plats préparés avec soin, du matin au soir.</p>
+        </div>
+    </section>
+@endsection
 
+@section('content')
     @forelse ($categories as $category)
         @continue($category->dishes->isEmpty())
 
         <section class="mb-5">
-            <h2 class="h3 border-bottom pb-2 mb-3">{{ $category->name }}</h2>
+            <h2 class="category-title h3">{{ $category->name }}</h2>
 
-            <div class="row g-3">
+            <div class="row g-4">
                 @foreach ($category->dishes as $dish)
                     <div class="col-md-6 col-lg-4">
-                        <div class="card h-100 shadow-sm">
-                            <div class="card-body">
-                                <div class="d-flex justify-content-between align-items-start">
-                                    <h3 class="h5 card-title mb-1">{{ $dish->name }}</h3>
-                                    <span class="badge bg-dark">{{ number_format($dish->price, 2, ',', ' ') }} DH</span>
+                        <div class="card dish-card h-100">
+                            <div class="card-body p-4">
+                                <div class="d-flex justify-content-between align-items-start gap-2">
+                                    <h3 class="dish-name mb-2">{{ $dish->name }}</h3>
+                                    <span class="dish-price">{{ number_format($dish->price, 2, ',', ' ') }} DH</span>
                                 </div>
-                                <p class="card-text text-muted mb-0">{{ $dish->description }}</p>
+                                <p class="text-muted small mb-0">{{ $dish->description }}</p>
                             </div>
                         </div>
                     </div>

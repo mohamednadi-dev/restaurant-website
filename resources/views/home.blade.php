@@ -2,27 +2,34 @@
 
 @section('title', 'Accueil | Restaurant')
 
-@section('content')
-    <section class="bg-dark text-white rounded-3 p-5 mb-5 text-center">
-        <h1 class="display-5 fw-bold">Bienvenue au Restaurant</h1>
-        <p class="lead mb-4">Une cuisine marocaine authentique, préparée avec des produits frais.</p>
-        <a href="{{ route('menu') }}" class="btn btn-light btn-lg">Voir le menu</a>
+@section('hero')
+    <section class="hero">
+        <div class="container">
+            <p class="eyebrow mb-3">Cuisine marocaine</p>
+            <h1 class="mb-4">Bienvenue au Restaurant</h1>
+            <p class="lead mb-4 mx-auto" style="max-width: 600px;">
+                Une cuisine authentique, préparée avec des produits frais et beaucoup de passion.
+            </p>
+            <a href="{{ route('menu') }}" class="btn btn-gold btn-lg">Découvrir le menu</a>
+        </div>
     </section>
+@endsection
 
-    <section>
-        <h2 class="text-center mb-4">Nos plats à découvrir</h2>
+@section('content')
+    <section class="mb-5">
+        <h2 class="section-title">Nos plats à découvrir</h2>
 
-        <div class="row g-3">
+        <div class="row g-4">
             @forelse ($featuredDishes as $dish)
                 <div class="col-md-4">
-                    <div class="card h-100 shadow-sm">
-                        <div class="card-body">
-                            <span class="badge bg-secondary mb-2">{{ $dish->category->name }}</span>
-                            <div class="d-flex justify-content-between align-items-start">
-                                <h3 class="h5 card-title mb-1">{{ $dish->name }}</h3>
-                                <span class="badge bg-dark">{{ number_format($dish->price, 2, ',', ' ') }} DH</span>
+                    <div class="card dish-card h-100">
+                        <div class="card-body p-4">
+                            <span class="badge badge-category mb-3">{{ $dish->category->name }}</span>
+                            <div class="d-flex justify-content-between align-items-start gap-2">
+                                <h3 class="dish-name mb-2">{{ $dish->name }}</h3>
+                                <span class="dish-price">{{ number_format($dish->price, 2, ',', ' ') }} DH</span>
                             </div>
-                            <p class="card-text text-muted mb-0">{{ $dish->description }}</p>
+                            <p class="text-muted small mb-0">{{ $dish->description }}</p>
                         </div>
                     </div>
                 </div>
@@ -31,8 +38,28 @@
             @endforelse
         </div>
 
-        <div class="text-center mt-4">
-            <a href="{{ route('menu') }}" class="btn btn-outline-dark">Voir tout le menu</a>
+        <div class="text-center mt-5">
+            <a href="{{ route('menu') }}" class="btn btn-outline-gold">Voir tout le menu</a>
+        </div>
+    </section>
+
+    <section class="py-4">
+        <div class="row g-4 text-center">
+            <div class="col-md-4">
+                <div class="feature-icon">✦</div>
+                <h3 class="h5">Produits frais</h3>
+                <p class="text-muted small">Des ingrédients sélectionnés chaque jour.</p>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-icon">✦</div>
+                <h3 class="h5">Recettes traditionnelles</h3>
+                <p class="text-muted small">Des saveurs authentiques, transmises de génération en génération.</p>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-icon">✦</div>
+                <h3 class="h5">Service chaleureux</h3>
+                <p class="text-muted small">Un accueil simple et attentionné pour chaque client.</p>
+            </div>
         </div>
     </section>
 @endsection
