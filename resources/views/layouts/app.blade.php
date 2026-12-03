@@ -33,6 +33,9 @@
                                         <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('reservation.*') ? 'active' : '' }}" href="{{ route('reservation.create') }}">Réservation</a>
                     </li>
+                                        <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('contact.*') ? 'active' : '' }}" href="{{ route('contact.create') }}">Contact</a>
+                    </li>
                 </ul>
             </div>
         </div>
