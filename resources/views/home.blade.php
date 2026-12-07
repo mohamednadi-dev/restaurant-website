@@ -22,7 +22,12 @@
         <div class="row g-4">
             @forelse ($featuredDishes as $dish)
                 <div class="col-md-4">
-                    <div class="card dish-card h-100">
+                    <div class="card dish-card h-100 overflow-hidden">
+                        @if ($dish->image_url)
+                            <img src="{{ $dish->image_url }}" alt="{{ $dish->name }}"
+                                 class="card-img-top dish-img" loading="lazy">
+                        @endif
+
                         <div class="card-body p-4">
                             <span class="badge badge-category mb-3">{{ $dish->category->name }}</span>
                             <div class="d-flex justify-content-between align-items-start gap-2">

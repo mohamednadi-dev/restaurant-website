@@ -7,7 +7,7 @@
 
     <div class="card dish-card">
         <div class="card-body p-4">
-            <form action="{{ route('admin.dishes.update', $dish) }}" method="POST" novalidate>
+            <form action="{{ route('admin.dishes.update', $dish) }}" method="POST" enctype="multipart/form-data" novalidate>
                 @csrf
                 @method('PUT')
 

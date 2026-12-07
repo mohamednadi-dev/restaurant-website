@@ -52,4 +52,25 @@
             <div class="invalid-feedback">{{ $message }}</div>
         @enderror
     </div>
+
+    <div class="col-12">
+        <label for="image" class="form-label">Image (jpg, png, webp, max 2 Mo)</label>
+
+        @if ($dish->image_url)
+            <div class="mb-2">
+                <img src="{{ $dish->image_url }}" alt="{{ $dish->name }}"
+                     class="rounded" style="max-height: 150px;">
+            </div>
+            <div class="form-check mb-2">
+                <input type="checkbox" class="form-check-input" id="remove_image" name="remove_image" value="1">
+                <label class="form-check-label" for="remove_image">Supprimer l'image actuelle</label>
+            </div>
+        @endif
+
+        <input type="file" id="image" name="image" accept="image/*"
+               class="form-control @error('image') is-invalid @enderror">
+        @error('image')
+            <div class="invalid-feedback">{{ $message }}</div>
+        @enderror
+    </div>
 </div>

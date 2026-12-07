@@ -7,6 +7,7 @@ use App\Models\Category;
 use App\Models\Dish;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class DishController extends Controller
 {
@@ -30,7 +31,13 @@ class DishController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
-        Dish::create($this->validated($request));
+        $data = $this->validated($request);
+
+        if ($request->hasFile('image')) {
+            $data['image'] = $request->file('image')->store('dishes', 'public');
+        }
+
+        Dish::create($data);
 
         return redirect()
             ->route('admin.dishes.index')
@@ -47,7 +54,17 @@ class DishController extends Controller
 
     public function update(Request $request, Dish $dish): RedirectResponse
     {
-        $dish->update($this->validated($request));
+        $data = $this->validated($request);
+
+        if ($request->hasFile('image')) {
+            $this->deleteImage($dish);
+            $data['image'] = $request->file('image')->store('dishes', 'public');
+        } elseif ($request->boolean('remove_image')) {
+            $this->deleteImage($dish);
+            $data['image'] = null;
+        }
+
+        $dish->update($data);
 
         return redirect()
             ->route('admin.dishes.index')
@@ -56,6 +73,7 @@ class DishController extends Controller
 
     public function destroy(Dish $dish): RedirectResponse
     {
+        $this->deleteImage($dish);
         $dish->delete();
 
         return redirect()
@@ -71,6 +89,7 @@ class DishController extends Controller
                 'name' => ['required', 'string', 'max:150'],
                 'description' => ['nullable', 'string', 'max:500'],
                 'price' => ['required', 'numeric', 'min:0', 'max:99999.99'],
+                'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             ],
             [
                 'required' => 'Ce champ est obligatoire.',
@@ -78,11 +97,22 @@ class DishController extends Controller
                 'max' => 'Valeur trop grande ou texte trop long.',
                 'min' => 'Valeur invalide.',
                 'category_id.exists' => 'Catégorie invalide.',
+                'image.image' => 'Le fichier doit être une image.',
+                'image.mimes' => 'Formats acceptés : jpg, jpeg, png, webp.',
+                'image.max' => 'L\'image ne doit pas dépasser 2 Mo.',
             ]
         );
 
+        unset($data['image']);
         $data['is_available'] = $request->boolean('is_available');
 
         return $data;
+    }
+
+    private function deleteImage(Dish $dish): void
+    {
+        if ($dish->image) {
+            Storage::disk('public')->delete($dish->image);
+        }
     }
 }

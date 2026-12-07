@@ -197,3 +197,9 @@ h1, h2, h3, h4, .navbar-brand {
 .site-footer a:hover {
     color: var(--c-gold);
 }
+/* Images des plats */
+.dish-img {
+    height: 200px;
+    width: 100%;
+    object-fit: cover;
+}

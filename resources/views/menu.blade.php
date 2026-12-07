@@ -21,7 +21,12 @@
             <div class="row g-4">
                 @foreach ($category->dishes as $dish)
                     <div class="col-md-6 col-lg-4">
-                        <div class="card dish-card h-100">
+                        <div class="card dish-card h-100 overflow-hidden">
+                            @if ($dish->image_url)
+                                <img src="{{ $dish->image_url }}" alt="{{ $dish->name }}"
+                                     class="card-img-top dish-img" loading="lazy">
+                            @endif
+
                             <div class="card-body p-4">
                                 <div class="d-flex justify-content-between align-items-start gap-2">
                                     <h3 class="dish-name mb-2">{{ $dish->name }}</h3>
