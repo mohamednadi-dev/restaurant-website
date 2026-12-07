@@ -28,6 +28,14 @@
                         <a class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}"
                            href="{{ route('admin.dashboard') }}">Dashboard</a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('admin.dishes.*') ? 'active' : '' }}"
+                           href="{{ route('admin.dishes.index') }}">Plats</a>
+                    </li>
+                     <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('admin.reservations.*') ? 'active' : '' }}"
+                           href="{{ route('admin.reservations.index') }}">Réservations</a>
+                    </li>
                 </ul>
 
                 <div class="d-flex align-items-center gap-3">
