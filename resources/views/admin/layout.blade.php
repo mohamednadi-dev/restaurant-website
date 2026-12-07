@@ -36,6 +36,10 @@
                         <a class="nav-link {{ request()->routeIs('admin.reservations.*') ? 'active' : '' }}"
                            href="{{ route('admin.reservations.index') }}">Réservations</a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('admin.messages.*') ? 'active' : '' }}"
+                           href="{{ route('admin.messages.index') }}">Messages</a>
+                    </li>
                 </ul>
 
                 <div class="d-flex align-items-center gap-3">

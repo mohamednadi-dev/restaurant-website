@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\Admin\ContactMessageController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DishController;
 use App\Http\Controllers\Admin\ReservationController as AdminReservationController;
@@ -34,4 +35,6 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::get('reservations', [AdminReservationController::class, 'index'])->name('reservations.index');
     Route::patch('reservations/{reservation}/status', [AdminReservationController::class, 'updateStatus'])->name('reservations.status');
     Route::delete('reservations/{reservation}', [AdminReservationController::class, 'destroy'])->name('reservations.destroy');
+
+    Route::resource('messages', ContactMessageController::class)->only(['index', 'show', 'destroy']);
 });
